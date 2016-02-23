@@ -26,7 +26,7 @@ Structure of Requirement:
  * `<token id="s0_0" form="The" characterOffsetBegin="0" characterOffsetEnd="3">`
 
 #### POS
-* Assign part-of-speech on each token.
+* Assign part-of-speech tag on each token.
 * `@pos` is provided on `<token>`.
 
 #### Lemma
@@ -74,4 +74,4 @@ Structure of Requirement:
 * This requirement is necessary since only the output of juman can be processed by KNP in a pipeline in some reasons.
 * In addition to the attributes by Tokenize, POS, Lemma, guarantee the following attributes on each token:
  * `@pos1`, `@cType`, `@cForm`, `@posId`, `@pos1Id`, `@cTypeId`, `@cFormId`, `@reading`, `@misc`
-* `<token>` may have a child element `<tokenAlt>`, which preserves the ambiguities that juman does not resolve.
+* `<token>` may have a child element `<tokenAlt>` (alternative analysis), which preserves ambiguities that juman does not resolve.
