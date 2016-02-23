@@ -20,6 +20,6 @@
  * @postag3
  * @conjType
  * @conjForm
- * @reading
- * @pronounce
- * @misc
+ * @reading = How to read a token (読み): _オショウガツ_
+ * @pronounce = How to pronounce a token (発音): _オショーガツ_
+ * @misc = Several information in jumandic: "代表表記:京都/きょうと 地名:日本:府"
