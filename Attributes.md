@@ -2,7 +2,7 @@
 
 * token
  * @form = surface form (_the, 京都_)
- * @postag = POS tag (_DT, 名詞_)
+ * @pos = POS tag (_DT, 名詞_)
  * @lemma = canonical or base (dictionary) form
 
 * dependency = a dependency arc between two tokens
@@ -15,9 +15,9 @@
 ### Japanese
 
 * token
- * @postag1
- * @postag2
- * @postag3
+ * @pos1
+ * @pos2
+ * @pos3
  * @cType
  * @cForm
  * @yomi = How to read a token (読み): _オショウガツ_
