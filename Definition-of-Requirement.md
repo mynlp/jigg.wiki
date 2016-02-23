@@ -7,7 +7,7 @@ Tag and attribute names, e.g., `@form` and `@characterOffsetBegin` are determine
 Structure of Requirement:
 * There are two types of requirements: generic requirements and language-specific requirements.
 * Generic requirements provide the common interface across languages. Language-specific or tool-specific annotation can be handled by language-specific requirements.
-* Requirement has a type hierarchy, and has (possibly more than one) parents. For example, TokenizeWithIPA used in Japanese has three parents: Tokenize, POS, and Lemma. This means that TokenizeWithIPA guarantees all attributes given by Tokenize, POS, and Lemma (that is, `@form`, `@postag`, and `lemma`) are provided (in addition to annotations by TokenizeWithIPA itself).
+* Requirement has a type hierarchy, and has (possibly more than one) parents. For example, TokenizeWithIPA used in Japanese has three parents: Tokenize, POS, and Lemma. This means that TokenizeWithIPA guarantees all attributes given by Tokenize, POS, and Lemma (that is, `@form`, `@pos`, and `lemma`) are provided (in addition to annotations by TokenizeWithIPA itself).
 
 ## Generic requirements (universal across languages)
 
@@ -27,7 +27,7 @@ Structure of Requirement:
 
 #### POS
 * Assign part-of-speech on each token.
-* `@postag` is provided on a `<token>`.
+* `@pos` is provided on a `<token>`.
 
 #### Lemma
 * Assign lemmatization on each token.
@@ -54,24 +54,24 @@ Structure of Requirement:
 * Parent = (Tokenize, POS, Lemma)
 * Guarantee that morphological analysis is performed based on IPA dictionary.
 * In addition to the attributes by Tokenize, POS, Lemma, guarantee the following attributes on each token
- * `@postag1`, `@postag2`, `@postag3`, `@conjType`, `@conjForm`, `@yomi`, `@pron`
+ * `@pos1`, `@pos2`, `@pos3`, `@cType`, `@cForm`, `@yomi`, `@pron`
 
 #### TokenizeWithJumandic
 * Parent = (Tokenize, POS, Lemma)
 * Guarantee that morphological analysis is performed based on jumandic dictionary.
 * A child Requirement of Tokenize, which guarantees the following attributes are given on each token.
- * `@postag1`, `@conjType`, `@conjForm`, `@yomi`, `@misc`
+ * `@pos1`, `@cType`, `@cForm`, `@yomi`, `@misc`
 
 #### TokenizeWithUnidic
 * Parent = (Tokenize, POS, Lemma)
 * Guarantee that morphological analysis is performed based on unidic dictionary.
 * A child Requirement of Tokenize, which guarantees the following attributes are given on each token.
- * `@postag1`, `@postag2`, `@postag3`, `@conjType`, `@conjForm`, `@lForm`, `@orth`, `@pron`, `@orthBase`, `@pronBase`, `@goshu`, `@iType`, `@iForm`, `@fType`, `@fForm`
+ * `@pos1`, `@pos2`, `@pos3`, `@cType`, `@cForm`, `@lForm`, `@orth`, `@pron`, `@orthBase`, `@pronBase`, `@goshu`, `@iType`, `@iForm`, `@fType`, `@fForm`
 
 #### TokenizeByJuman
 * Parent = (Tokenize, POS, Lemma)
 * Guarantee that morphological analysis is performed by juman (not other analyzers using jumandic, which corresponds to TokenizeWithJumandic)
 * This requirement is necessary since only the output of juman can be processed by KNP in a pipeline in some reasons.
 * A child Requirement of Tokenize, which guarantees the following attributes are given on each token.
- * `@postag1`, `conjType`, `conjForm`, `@postagId`, `@postag1Id`, `@conjTypeId`, `@conjFormId`, `@reading`, `@misc`
+ * `@pos1`, `@cType`, `@cForm`, `@posId`, `@pos1Id`, `@cTypeId`, `@cFormId`, `@reading`, `@misc`
 * `<token>` may have a child element `<tokenAlt>`, which preserves the ambiguities that juman does not resolve.
