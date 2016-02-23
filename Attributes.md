@@ -18,8 +18,8 @@
  * @postag1
  * @postag2
  * @postag3
- * @conjType
- * @conjForm
- * @reading = How to read a token (読み): _オショウガツ_
- * @pronounce = How to pronounce a token (発音): _オショーガツ_
+ * @cType
+ * @cForm
+ * @yomi = How to read a token (読み): _オショウガツ_
+ * @pron = How to pronounce a token (発音): _オショーガツ_
  * @misc = Several information in jumandic: "代表表記:京都/きょうと 地名:日本:府"
