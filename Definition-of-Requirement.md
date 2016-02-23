@@ -28,7 +28,7 @@
 |@surf|Surface form of a token|the, 京都
 |@pos |POS tag|DT, 名詞
 |@pos1,@pos2,@pos3|Sub categories of POS tag|
-|@inflectionType||
+|@inflectionType|Should be changed to `conjType`?|
 |@inflectionForm||
 |@base|Should be changed to `lemma`?|
 |@reading|How to read a token (読み)|オショウガツ
