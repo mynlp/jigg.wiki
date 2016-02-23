@@ -19,7 +19,7 @@ Structure of Requirement:
 
 #### Tokenize
 * Segment a sentence into tokens.
-* `<tokens>` are provided on `<sentence>`. Each `<tokens>` has several `<token>`.
+* `<tokens>` are provided below `<sentence>`. Each `<tokens>` has several `<token>`.
 * Each `<token>` has the following attributes:
  * `@id`, `@form`, `@characterOffsetBegin`, and `@characterOffsetEnd`
 * Example:
@@ -27,18 +27,18 @@ Structure of Requirement:
 
 #### POS
 * Assign part-of-speech on each token.
-* `@pos` is provided on a `<token>`.
+* `@pos` is provided on `<token>`.
 
 #### Lemma
 * Assign lemmatization on each token.
-* `@lemma` is provided on a `<token>`.
+* `@lemma` is provided on `<token>`.
 
 #### Parse
 * Constituent parse for a sentence.
 
 #### Dependencies
 * Dependency parse for a sentence.
-* `<dependencies>` on `<sentence>` has several `<dependency>`.
+* `<dependencies>` below `<sentence>` has several `<dependency>`.
 * Each `<dependency>` has the following attributes:
  * `@head`, `@dependent`, and `@deprel`
 
@@ -53,25 +53,25 @@ Structure of Requirement:
 #### TokenizeWithIPA
 * Parent = (Tokenize, POS, Lemma)
 * Guarantee that morphological analysis is performed based on IPA dictionary.
-* In addition to the attributes by Tokenize, POS, Lemma, guarantee the following attributes on each token
+* In addition to the attributes by Tokenize, POS, Lemma, guarantee the following attributes on each token:
  * `@pos1`, `@pos2`, `@pos3`, `@cType`, `@cForm`, `@yomi`, `@pron`
 
 #### TokenizeWithJumandic
 * Parent = (Tokenize, POS, Lemma)
 * Guarantee that morphological analysis is performed based on jumandic dictionary.
-* A child Requirement of Tokenize, which guarantees the following attributes are given on each token.
+* In addition to the attributes by Tokenize, POS, Lemma, guarantee the following attributes on each token:
  * `@pos1`, `@cType`, `@cForm`, `@yomi`, `@misc`
 
 #### TokenizeWithUnidic
 * Parent = (Tokenize, POS, Lemma)
 * Guarantee that morphological analysis is performed based on unidic dictionary.
-* A child Requirement of Tokenize, which guarantees the following attributes are given on each token.
+* In addition to the attributes by Tokenize, POS, Lemma, guarantee the following attributes on each token:
  * `@pos1`, `@pos2`, `@pos3`, `@cType`, `@cForm`, `@lForm`, `@orth`, `@pron`, `@orthBase`, `@pronBase`, `@goshu`, `@iType`, `@iForm`, `@fType`, `@fForm`
 
 #### TokenizeByJuman
 * Parent = (Tokenize, POS, Lemma)
 * Guarantee that morphological analysis is performed by juman (not other analyzers using jumandic, which corresponds to TokenizeWithJumandic)
 * This requirement is necessary since only the output of juman can be processed by KNP in a pipeline in some reasons.
-* A child Requirement of Tokenize, which guarantees the following attributes are given on each token.
+* In addition to the attributes by Tokenize, POS, Lemma, guarantee the following attributes on each token:
  * `@pos1`, `@cType`, `@cForm`, `@posId`, `@pos1Id`, `@cTypeId`, `@cFormId`, `@reading`, `@misc`
 * `<token>` may have a child element `<tokenAlt>`, which preserves the ambiguities that juman does not resolve.
