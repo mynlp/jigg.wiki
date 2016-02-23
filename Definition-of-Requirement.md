@@ -3,27 +3,12 @@
 @attr means attr is an attribute rather than a tag.
 
 Tag and attribute names, e.g., `@form` and `@characterOffsetBegin` are determined by the following principle:
-* Use the naming convention found in [Universal Dependencies](http://universaldependencies.org/format.html) if available (e.g., `@form`, `@postag`, and `@deprel`).
+* Use the naming convention found in [Universal Dependencies](http://universaldependencies.org/format.html) if available (e.g., `@form`, `@lemma`, and `@deprel`).
 * Otherwise, follow StanfordCoreNLP if available (e.g., `@characterOffsetBegin`).
 
-Apart from StanfordCoreNLP, Jigg's XML encodes several tag-specific information as attributes.
-For example, the following `<token>` in StanfordCoreNLP
-```xml
-<token id="1">
-  <word>Stanford</word>
-  <lemma>Stanford</lemma>
-  <CharacterOffsetBegin>0</CharacterOffsetBegin>
-  <CharacterOffsetEnd>8</CharacterOffsetEnd>
-</token>
-```
-are represented in Jigg as 
-```xml
-<token id="s0_1" form="Stanford" lemma="Stanford" CharacterOffsetBegin="0" CharacterOffsetEnd="8"/>
-```
-
-The main characteristics in Jigg are:
-* Each element (e.g., `token`) has a unique id (e.g, `s0_1`) in the current XML. In StanfordCoreNLP, these ids are not unique.
-* Some information (e.g., surface form) is represented as a different field (e.g., `form` rather than `word`).
+Structure of Requirement:
+* There are two types of requirements: generic requirements and language-specific requirements.
+* Generic requirements provide the common interface across languages. Language-specific or tool-specific annotation can be handled by language-specific requirements. For example, Japanese POS tagger usually provides conjugation type for a verb token, which is handled using Japanese-specific POS requirement (JaPOS).
 
 ## Generic requirements (universal across languages)
 
