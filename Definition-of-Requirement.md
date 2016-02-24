@@ -42,6 +42,11 @@ Structure of Requirement:
 * Each `<dependency>` has the following attributes:
  * `@head`, `@dependent`, and `@deprel`
 
+#### Chunk
+* Result of chunking or shallow parsing.
+* `<chunks>` below `<sentence>` has several `<chunk>`.
+* Each `<chunk>` has `@tokens` attribute.
+
 #### NER
 * Named entity recognition
 * This may be language-specific?
@@ -75,3 +80,7 @@ Structure of Requirement:
 * In addition to the attributes by Tokenize, POS, Lemma, guarantee the following attributes on each token:
  * `@pos1`, `@cType`, `@cForm`, `@posId`, `@pos1Id`, `@cTypeId`, `@cFormId`, `@reading`, `@misc`
 * `<token>` may have a child element `<tokenAlt>` (alternative analysis), which preserves ambiguities that juman does not resolve.
+
+#### CabochaChunk
+* Parent = (Chunk)
+* In addition to attributes by Chunk, guarantee the following attributes: `@head` and `@func`.
