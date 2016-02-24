@@ -11,7 +11,7 @@ Structure of Requirement:
 
 ## Generic requirements (universal across languages)
 
-#### Sentence
+#### Ssplit
 * Provide sentence boundaries.
 * Assigned tags:
  * `<sentences>` in `<document>`
