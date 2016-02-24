@@ -84,3 +84,16 @@ Structure of Requirement:
 #### CabochaChunk
 * Parent = (Chunk)
 * In addition to attributes by Chunk, guarantee the following attributes: `@head` and `@func`.
+
+#### KNPChunk
+* Parent = (Chunk)
+* In addition to attributes by Chunk, guarantee the attribute `@feats`.
+
+#### ChunkDependencies
+* Dependencies between chunks.
+
+#### BasicPhrase
+* Output of KNP
+
+#### BasicPhraseDependencies
+* Output of KNP
