@@ -73,12 +73,12 @@ Structure of Requirement:
 * In addition to the attributes by Tokenize, POS, Lemma, guarantee the following attributes on each token:
  * `@pos1`, `@pos2`, `@pos3`, `@cType`, `@cForm`, `@lForm`, `@orth`, `@pron`, `@orthBase`, `@pronBase`, `@goshu`, `@iType`, `@iForm`, `@fType`, `@fForm`
 
-#### TokenizeByJuman
-* Parent = (Tokenize, POS, Lemma)
+#### Juman
+* Parent = (TokenizeWithJumandic)
 * Guarantee that morphological analysis is performed by juman (not other analyzers using jumandic, which corresponds to TokenizeWithJumandic)
 * This requirement is necessary since only the output of juman can be processed by KNP in a pipeline in some reasons.
-* In addition to the attributes by Tokenize, POS, Lemma, guarantee the following attributes on each token:
- * `@pos1`, `@cType`, `@cForm`, `@posId`, `@pos1Id`, `@cTypeId`, `@cFormId`, `@reading`, `@misc`
+* In addition to the attributes by TokenizeWithJuman, guarantee the following attributes on each token:
+ * `@posId`, `@pos1Id`, `@cTypeId`, `@cFormId`
 * `<token>` may have a child element `<tokenAlt>` (alternative analysis), which preserves ambiguities that juman does not resolve.
 
 #### CabochaChunk
