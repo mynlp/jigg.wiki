@@ -35,6 +35,9 @@ Structure of Requirement:
 
 #### Parse
 * Constituent parse for a sentence.
+* `<parse>` below `<sentence>` has several `<spans>`.
+* Each `<span>` corresponds to one rule, having the following attributes:
+ * `@type`, `@symbol`, and `@children`
 
 #### Dependencies
 * Dependency parse for a sentence.
