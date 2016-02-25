@@ -10,7 +10,7 @@
  * @dependent = id of a dependent element
  * @deprel = relation label
 
-* span (?) = A span of in constituent tree (draft)
+* span (?) = a span in a constituent tree (draft)
  * @type = "preterminal" or "nonterminal" (or "empty")? (distinguish the meaning of child id)
  * @symbol = nonterminal or terminal symbol of the span
  * @child = sequence of ids of children (from left to right) (id of the token if @type="preterminal"?)
