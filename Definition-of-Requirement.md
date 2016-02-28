@@ -54,7 +54,7 @@ Structure of Requirement:
 * Add `<NEs>` below `<sentence>`, a set of `<NE>`, which is a named entity.
 * Attributes in `<NE>`:
  * `@tokens`: token ids
- * `@tag`: ORGANIZATION, etc
+ * `@label`: ORGANIZATION, etc
 
 ## Language-specific requirements
 
