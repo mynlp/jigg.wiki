@@ -90,7 +90,7 @@ Structure of Requirement:
 
 #### KNPChunk
 * Parent = (Chunk)
-* In addition to attributes by Chunk, guarantee the attribute `@feats`.
+* In addition to attributes by Chunk, guarantee the attribute `@misc`.
 
 #### ChunkDependencies
 * Dependencies between chunks.
