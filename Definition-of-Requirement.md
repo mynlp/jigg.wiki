@@ -115,6 +115,7 @@ Structure of Requirement:
  * `@arg`: id of the argument. (some coreference, a set of mentions, in the case of KNP)
  * `@deprel`: Relation label on this pred-arg link.
  * `@flag`: is this general?
+ * `@text`: used in KNP, but not in general, maybe.
 
 #### CaseRelation
 * Add `<caseRelations>` below `<sentence>`, a set of `<caseRelation>`.
@@ -123,7 +124,4 @@ Structure of Requirement:
  * `@arg`: token (`unk` if unspecified)
  * `@deprel`: Relation label (e.g., ガ or オ)
  * `@flag`: C, N, O, etc (see http://nlp.ist.i.kyoto-u.ac.jp/index.php?KNP%2F%E6%A0%BC%E8%A7%A3%E6%9E%90%E7%B5%90%E6%9E%9C%E6%9B%B8%E5%BC%8F)
-* An Argument appeared in the KNP output is written in the text (if exist):
- * `<caseRelation id="s0_knpcr0" pred="s0_knpbp2" arg="s0_knpt1" label="ガ" flag="C">太郎</caseRelation>`
- * `<caseRelation id="s0_knpcr5" pred="s1_knpbp1" arg="unk" label="ガ" flag="E">不特定</caseRelation>`
- * `<caseRelation id="s0_knpcr10" pred="s2_knpbp3" arg="unk" label="ガ" flag="U"/>`
+ * `@text`: 太郎, 不特定,- etc (text output in KNP)
