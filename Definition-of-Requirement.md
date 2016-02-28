@@ -51,8 +51,10 @@ Structure of Requirement:
 * Each `<chunk>` has `@tokens` attribute.
 
 #### NER
-* Named entity recognition
-* This may be language-specific?
+* Add `<NEs>` below `<sentence>`, a set of `<NE>`, which is a named entity.
+* Attributes in `<NE>`:
+ * `@tokens`: token ids
+ * `@tag`: ORGANIZATION, etc
 
 ## Language-specific requirements
 
