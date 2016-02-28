@@ -115,7 +115,7 @@ Structure of Requirement:
  * `@arg`: id of the argument. (some coreference, a set of mentions, in the case of KNP)
  * `@deprel`: Relation label on this pred-arg link.
  * `@flag`: is this general?
- * `@text`: used in KNP, but not in general, maybe.
+ * `@text`: used in KNP, but is not general, maybe. (should be moved to KNPPredArg?)
 
 #### CaseRelation
 * Add `<caseRelations>` below `<sentence>`, a set of `<caseRelation>`.
