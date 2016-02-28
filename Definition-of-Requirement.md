@@ -100,3 +100,16 @@ Structure of Requirement:
 
 #### BasicPhraseDependencies
 * Output of KNP
+
+#### Coreference
+* Add `<coreferences>`, a set of `<coreference>` chains on a document, each of which consists of several mentions on sentences.
+* Attributes on `<coreference>`:
+ * `@mentions`: entity ids in some sentence (possibly multiple sentences).
+
+#### PredArg
+* Add `<predargs>` below `<sentence>`, a set of `<predarg>`, which of which represents predicate argument structure given a predicate in the sentence and a predicted argument (possibly on the other sentences).
+* Attributes on `<predarg>`:
+ * `@pred`: id of the predicate. (some basic phrase in the case of KNP)
+ * `@arg`: id of the argument. (some coreference, a set of mentions, in the case of KNP)
+ * `@deprel`: Relation label on this pred-arg link.
+ * `@flag`: is this general?
