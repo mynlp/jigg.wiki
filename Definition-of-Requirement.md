@@ -107,9 +107,21 @@ Structure of Requirement:
  * `@mentions`: entity ids in some sentence (possibly multiple sentences).
 
 #### PredArg
-* Add `<predargs>` below `<sentence>`, a set of `<predarg>`, which of which represents predicate argument structure given a predicate in the sentence and a predicted argument (possibly on the other sentences).
+* Add `<predargs>` below `<sentence>`, a set of `<predarg>`, which represents a predicate argument link between a predicate in the sentence and a predicted argument (possibly on the other sentences).
 * Attributes on `<predarg>`:
  * `@pred`: id of the predicate. (some basic phrase in the case of KNP)
  * `@arg`: id of the argument. (some coreference, a set of mentions, in the case of KNP)
  * `@deprel`: Relation label on this pred-arg link.
  * `@flag`: is this general?
+
+#### CaseRelation
+* Add `<caseRelations>` below `<sentence>`, a set of `<caseRelation>`.
+* Attributes on `<caseRelation>`:
+ * `@pred`: basic phrase
+ * `@arg`: token (`unk` if unspecified)
+ * `@deprel`: Relation label (e.g., ガ or オ)
+ * `@flag`: C, N, O, etc (see http://nlp.ist.i.kyoto-u.ac.jp/index.php?KNP%2F%E6%A0%BC%E8%A7%A3%E6%9E%90%E7%B5%90%E6%9E%9C%E6%9B%B8%E5%BC%8F)
+* An Argument appeared in the KNP output is written in the text (if exist):
+ * `<caseRelation id="s0_knpcr0" pred="s0_knpbp2" arg="s0_knpt1" label="ガ" flag="C">太郎</caseRelation>`
+ * `<caseRelation id="s0_knpcr5" pred="s1_knpbp1" arg="unk" label="ガ" flag="E">不特定</caseRelation>`
+ * `<caseRelation id="s0_knpcr10" pred="s2_knpbp3" arg="unk" label="ガ" flag="U"/>`
