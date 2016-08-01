@@ -7,7 +7,7 @@ Tag and attribute names, e.g., `@form` and `@characterOffsetBegin` are determine
 Structure of Requirement:
 * There are two types of requirements: generic requirements and language-specific requirements.
 * Generic requirements provide the common interface across languages. Language-specific or tool-specific annotation can be handled by language-specific requirements.
-* Requirement has a type hierarchy, and has (possibly more than one) parents. For example, TokenizeWithIPA used in Japanese has three parents: Tokenize, POS, and Lemma. This means that TokenizeWithIPA guarantees all attributes given by Tokenize, POS, and Lemma (that is, `@form`, `@pos`, and `lemma`) are provided (in addition to annotations by TokenizeWithIPA itself).
+* Requirement has a type hierarchy, and has (possibly more than one) parents. For example, TokenizeWithIPA used in Japanese has three parents: Tokenize, POS, and Lemma. This means that TokenizeWithIPA guarantees all attributes given by Tokenize, POS, and Lemma (that is, `@form`, `@pos`, and `@lemma`) are provided (in addition to annotations by TokenizeWithIPA itself).
 
 ## Generic requirements (universal across languages)
 
