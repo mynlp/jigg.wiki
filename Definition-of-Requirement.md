@@ -35,24 +35,56 @@ Structure of Requirement:
 
 #### Parse
 * Constituent parse for a sentence.
-* `<parse>` below `<sentence>` has several `<spans>`.
+* Add `<parse>` below `<sentence>`, which has several `<span>`s.
+ * `@root` in `<parse>` points to the id of root `<span>`.
 * Each `<span>` corresponds to one rule, having the following attributes:
- * `@type`, `@symbol`, and `@children`
+ * `@symbol`: the nonterminal symbol (e.g., NP) governing the span.
+ * `@children`: the ids separated by space (e.g., `sp2 sp3`); each id points to another `<span>` or `<token>`. This means that `<parse>` has no preterminal annotations, which are managed by (`@pos` of) `<token>` instead.
+* Example:
+```xml
+<sentence id="s0" characterOffsetBegin="0" characterOffsetEnd="8">
+  dogs run
+  <tokens>
+    <token pos="NNS" characterOffsetEnd="4" characterOffsetBegin="0" id="t0" form="dogs"/>
+    <token pos="VBN" characterOffsetEnd="8" characterOffsetBegin="5" id="t1" form="run"/>
+  </tokens>
+  <parse root="s0_berksp0">
+    <span id="s0_berksp0" symbol="S" children="s0_berksp1 s0_berksp2"/> <!--- these point to other spans --->
+    <span id="s0_berksp1" symbol="NP" children="t0"/> <!--- this points to the first token --->
+    <span id="s0_berksp2" symbol="VP" children="t1"/>
+  </parse>
+</sentence>
+```
 
 #### Dependencies
 * Dependency parse for a sentence.
-* `<dependencies>` below `<sentence>` has several `<dependency>`.
+* Add `<dependencies>` below `<sentence>`, which has several `<dependency>`s.
 * Each `<dependency>` has the following attributes:
- * `@head`, `@dependent`, and `@deprel`
+ * `@head`: `@id` of the head token in one dependency link. If `@dependent` in this link is a root token, special `ROOT` symbol is used (e.g., `<dependency head="ROOT" dependent="t0" ...>` means `t0` is the root token of the dependency tree).
+ * `@dependent`: `@id` of the dependent token in one dependency.
+ * `@deprel`: label on the dependency link.
+
+#### BasicDependencies
+* Parent = (Dependencies)
+* Add special `<dependencies>` that has `@type="basic"` attribute.
+* This is intended to replicate the Stanford CoreNLP's basic dependencies but has some problems. Specifically, this requirement says nothing about the annotation format of dependencies, which may be Stanford typed dependencies (SD) or Universal dependences (UD). We defer this issue as Stanford CoreNLP also does not distinguish the annotation format.
+
+#### CollapsedDependencies
+* Parent = (Dependencies)
+* Add special `<dependencies>` that has `@type="collapsed"` attribute, which corresponds to the collapsed dependencies in the Stanford parser output.
+
+#### CollapsedCCProcessedDependencies
+* Parent = (Dependencies)
+* Add special `<dependencies>` that has `@type="collapsed-ccprocessed"` attribute, which corresponds to the collapsed cc-processed dependencies in the Stanford parser output.
 
 #### Chunk
 * Result of chunking or shallow parsing.
-* `<chunks>` below `<sentence>` has several `<chunk>`.
-* Each `<chunk>` has `@tokens` attribute.
+* Add `<chunks>` below `<sentence>`, which has several `<chunk>`s.
+* Each `<chunk>` has `@tokens` attribute, pointing to the span of chunk (e.g., `@tokens="t0 t1"`).
 
 #### NER
-* Add `<NEs>` below `<sentence>`, a set of `<NE>`, which is a named entity.
-* Attributes in `<NE>`:
+* Add `<NEs>` below `<sentence>`, which has several `<NE>`s.
+* Each `NE` is an named entity and has the following attributes:
  * `@tokens`: token ids
  * `@label`: ORGANIZATION, etc
 
