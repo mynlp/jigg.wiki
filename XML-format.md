@@ -14,5 +14,5 @@ are represented in Jigg as
 ```
 
 The main characteristics in Jigg are:
-* Each element (e.g., `token`) has a unique id (e.g, `s0_1`) in the current XML. In StanfordCoreNLP, these ids are not unique.
+* Each element (e.g., `token`) has a unique id (e.g, `s0_1`) in the XML. In StanfordCoreNLP, these ids are not unique.
 * Some information (e.g., surface form) is represented as a different field (e.g., `form` rather than `word`).
