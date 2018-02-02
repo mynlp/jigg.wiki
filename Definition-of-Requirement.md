@@ -142,6 +142,9 @@ Structure of Requirement:
 * Dependencies between chunks.
 * Add `<dependencies unit="chunk">`
 
+#### LabeledChunkDependencies
+* Add `@deprel` for each `<dependency>` in `<dependencies unit="chunk">`.
+
 #### BasicPhrase
 * Output of KNP
 
