@@ -140,13 +140,15 @@ Structure of Requirement:
 
 #### ChunkDependencies
 * Dependencies between chunks.
-* Add `<dependencies type="chunk">`
+* Add `<dependencies unit="chunk">`
 
 #### BasicPhrase
 * Output of KNP
 
 #### BasicPhraseDependencies
 * Output of KNP
+* Dependencies between basic phrases.
+* Add `<dependencies unit="basicPhrase">`
 
 #### KNPPredArg
 * `@pred` points to some basic phrase.
