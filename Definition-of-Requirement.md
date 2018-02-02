@@ -140,6 +140,7 @@ Structure of Requirement:
 
 #### ChunkDependencies
 * Dependencies between chunks.
+* Add `<dependencies type="chunk">`
 
 #### BasicPhrase
 * Output of KNP
