@@ -29,9 +29,17 @@ Structure of Requirement:
 * Assign part-of-speech tag on each token.
 * `@pos` is provided on `<token>`.
 
+#### UPOS
+* Assign universal part-of-speech tag on each token.
+* `@upos` is provided on `<token>`.
+
 #### Lemma
 * Assign lemmatization on each token.
 * `@lemma` is provided on `<token>`.
+
+#### UDFeatures
+* Assign universal syntactic features (http://universaldependencies.org/u/feat/index.html) on each token.
+* `@feats` is provided on `<token>`.
 
 #### Parse
 * Constituent parse for a sentence.
