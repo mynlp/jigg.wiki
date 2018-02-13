@@ -7,4 +7,4 @@ TODO List:
 - `git flow release finish <version-number>`
 - Assembles a jar, after moving `jigg-models.jar` into `lib` directory.
 - Attach it to the release page.
-- Deploy to maven by `sbt sonatypeRelease`.
+- Deploy to maven by `publishSigned` and `sonatypeRelease` on `sbt`.
